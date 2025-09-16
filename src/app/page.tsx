@@ -1,6 +1,7 @@
 'use client';
 
 import { api } from '@/utils/api';
+import AuthButton from './_components/AuthButton';
 import { useState } from 'react';
 
 type Status = 'pending' | 'in-progress' | 'completed';
@@ -41,6 +42,9 @@ export default function TasksPage() {
 
   return (
     <div className="p-6 max-w-3xl mx-auto">
+      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+        <AuthButton />
+      </div>
       <h1 className="text-2xl font-bold mb-4">📝 Task Manager</h1>
 
       {/*  task form */}

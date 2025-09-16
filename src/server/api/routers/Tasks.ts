@@ -11,8 +11,13 @@ export const taskRouter = createTRPCRouter({
       description: z.string().optional(),
     }))
     .mutation(async ({ input }) => {
-      const [newTask] = await db.insert(tasks).values(input).returning();
-      return newTask;
+      try {
+        const [newTask] = await db.insert(tasks).values(input).returning();
+        return newTask;
+      } catch (error) {
+        console.error('Error creating task:', error);
+        throw new Error('Failed to create task. Check server logs for details.');
+      }
     }),
 
   getTasks: publicProcedure
