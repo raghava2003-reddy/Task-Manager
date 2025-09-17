@@ -9,7 +9,7 @@ export default function AuthButton() {
   if (session) {
     return (
       <div className="flex items-center gap-2">
-        {session.user && (session.user as any).isAdmin && (
+        {session.user && session.user.isAdmin && (
           <a
             href="/admin-login"
             className="ml-4 px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded shadow transition-colors"

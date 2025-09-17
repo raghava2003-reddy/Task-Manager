@@ -62,22 +62,20 @@ export const authOptions: NextAuthOptions = {
   },
   secret: process.env.NEXTAUTH_SECRET,
   callbacks: {
-    async jwt({ token, user }) {
+    async jwt({ token, user }: { token: Record<string, unknown>, user?: { isAdmin?: boolean } }) {
       if (user && typeof user === 'object' && 'isAdmin' in user) {
-        (token as any).isAdmin = (user as any).isAdmin;
+        token.isAdmin = user.isAdmin;
       }
       return token;
     },
-    async session({ session, token }) {
+  async session({ session, token }) {
       if (session.user) {
-        (session.user as any).isAdmin = (token as any).isAdmin;
+        session.user.isAdmin = token.isAdmin;
       }
       return session;
     },
   },
 };
 
-// Suppress TypeScript warning for handler type
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const handler = NextAuth(authOptions) as any;
+const handler = NextAuth (authOptions);
 export { handler as GET, handler as POST };

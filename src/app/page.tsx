@@ -19,7 +19,7 @@ export default function TasksPage() {
 
   const createTask = api.task.createTask.useMutation({
     onSuccess: () => {
-      ctx.task.getTasks.invalidate();
+      void ctx.task.getTasks.invalidate();
       setTitle('');
       setDescription('');
     },

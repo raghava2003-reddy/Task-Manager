@@ -1,6 +1,5 @@
 "use client";
 import { useSession } from "next-auth/react";
-import { email } from "zod/v4";
 
 const users = [
   { id:1, name:"Raghava", email: "nallaraghavareddyreddy@gmail.com", isAdmin: true },
